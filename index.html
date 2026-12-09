@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script src="assets/analytics.js"></script>
+    <link rel="canonical" href="%%SITE_URL%%" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Find a licensed sponsor · SponsorWatch UK</title>
+    <meta
+      name="description"
+      content="Search the Home Office licensed sponsor register and follow daily changes. Unofficial, free, and sourced from GOV.UK."
+    />
+    <meta
+      property="og:title"
+      content="SponsorWatch UK · Find a licensed sponsor"
+    />
+    <meta
+      property="og:description"
+      content="Search licensed UK sponsors and track daily register changes."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="%%SITE_URL%%"
+    />
+    <meta property="og:site_name" content="SponsorWatch UK" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="SponsorWatch UK" />
+    <meta
+      name="twitter:description"
+      content="Search licensed sponsors and follow register changes."
+    />
+    <link rel="stylesheet" href="assets/style.css" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Daily sponsor register changes"
+      href="data/feed.xml"
+    />
+    <script type="module" src="assets/app.js"></script>
+  </head>
+  <body data-page="search">
+    <header>
+      <p class="eyebrow">SponsorWatch UK</p>
+      <nav aria-label="Main">
+        <a href="index.html">Search register</a
+        ><a href="changes.html">Daily changes</a
+        ><a href="about.html">Sources &amp; attribution</a
+        ><a href="data/feed.xml">RSS</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Find a licensed sponsor</h1>
+      <p class="notice">
+        This is an unofficial copy for convenience. It is not legal or
+        immigration advice. Always check the
+        <a
+          href="https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers"
+          >official register on GOV.UK</a
+        >
+        before making decisions.
+      </p>
+      <p id="status" role="status">Loading register status…</p>
+      <p class="intro">
+        Search organisations licensed to sponsor workers in the UK. Explore
+        their listed routes, ratings and changes since tracking began.
+      </p>
+      <form id="search-form">
+        <label
+          >Organisation name (starts with)<input
+            id="q"
+            name="q"
+            type="search"
+            placeholder="Start of organisation name" /></label
+        ><label
+          >Route<select id="route" name="route">
+            <option value="">All routes</option>
+          </select></label
+        ><label
+          >Rating<select id="rating" name="rating">
+            <option value="">All ratings</option>
+          </select></label
+        ><button type="submit">Search</button>
+      </form>
+      <p id="count" role="status"></p>
+      <section id="results" aria-label="Search results"></section>
+      <section>
+        <h2>Latest daily snapshot</h2>
+        <p id="latest">Daily changes unavailable.</p>
+        <a id="latest-csv" hidden>Download latest CSV</a>
+        <p>
+          <a href="changes.html">Browse daily changes</a> ·
+          <a href="data/feed.xml">Subscribe via RSS</a>
+        </p>
+      </section>
+    </main>
+    <footer>
+      <p id="fetched">Last fetched: unavailable</p>
+      <p>
+        Unofficial site. Data from the
+        <a
+          href="https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers"
+          >Home Office register of licensed sponsors: workers</a
+        >.
+      </p>
+      <p>
+        Contains public sector information licensed under the
+        <a
+          href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+          >Open Government Licence v3.0.</a
+        >
+      </p>
+      <a href="about.html">Sources &amp; attribution</a>
+    </footer>
+  </body>
+</html>

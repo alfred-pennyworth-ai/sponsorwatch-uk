@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script src="assets/analytics.js"></script>
+    <link rel="canonical" href="%%SITE_URL%%about.html" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sources & attribution · SponsorWatch UK</title>
+    <meta
+      name="description"
+      content="Search the Home Office licensed sponsor register and follow daily changes. Unofficial, free, and sourced from GOV.UK."
+    />
+    <meta
+      property="og:title"
+      content="SponsorWatch UK · Sources & attribution"
+    />
+    <meta
+      property="og:description"
+      content="Search licensed UK sponsors and track daily register changes."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="%%SITE_URL%%about.html"
+    />
+    <meta property="og:site_name" content="SponsorWatch UK" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="SponsorWatch UK" />
+    <meta
+      name="twitter:description"
+      content="Search licensed sponsors and follow register changes."
+    />
+    <link rel="stylesheet" href="assets/style.css" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Daily sponsor register changes"
+      href="data/feed.xml"
+    />
+    <script type="module" src="assets/app.js"></script>
+  </head>
+  <body data-page="about">
+    <header>
+      <p class="eyebrow">SponsorWatch UK</p>
+      <nav aria-label="Main">
+        <a href="index.html">Search register</a
+        ><a href="changes.html">Daily changes</a
+        ><a href="about.html">Sources &amp; attribution</a
+        ><a href="data/feed.xml">RSS</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Sources & attribution</h1>
+      <p class="notice">
+        This is an unofficial copy for convenience. It is not legal or
+        immigration advice. Always check the
+        <a
+          href="https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers"
+          >official register on GOV.UK</a
+        >
+        before making decisions.
+      </p>
+      <p id="status" role="status">Loading register status…</p>
+      <h2>Official source</h2>
+      <p>
+        All register records come from the Home Office
+        <a
+          href="https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers"
+          >Register of licensed sponsors: workers</a
+        >. The
+        <a
+          href="https://www.gov.uk/api/content/government/publications/register-of-licensed-sponsors-workers"
+          >GOV.UK Content API</a
+        >
+        supplies the current CSV attachment and publication update date. If
+        unavailable, the publication page supplies the CSV link.
+      </p>
+      <p>
+        Contains public sector information licensed under the
+        <a
+          href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+          >Open Government Licence v3.0.</a
+        >
+      </p>
+      <h2>Method & refresh</h2>
+      <p>
+        A daily job runs at 12:15 UTC. It compares source metadata before
+        downloading and attempts at most one CSV download per UTC day. Source
+        failures preserve the previous snapshot. The last successful fetch is
+        shown below; it may be older than today.
+      </p>
+      <p>
+        Names, towns, counties, ratings and routes are trimmed and repeated
+        whitespace is collapsed. Organisations are grouped by a hash of
+        lowercased name, town and county. Each has a unique sorted list of
+        rating and route pairs. An entry is changed when that list changes.
+        Search ignores punctuation and case, and matches the start of organisation names.
+      </p>
+      <h2>Privacy</h2>
+      <p>We use PostHog for anonymous usage analytics.</p>
+      <h2>Limitations</h2>
+      <p>
+        This register is a point-in-time list. An organisation missing from a
+        later copy may have been renamed or merged; removal does not establish
+        why a licence is absent. Name and town based grouping can combine
+        branches or treat spelling and location changes as removals and
+        additions. Registration does not mean an organisation is hiring or will
+        sponsor a particular job.
+      </p>
+      <p>
+        History starts with this site's first successful snapshot. Earlier
+        events are unavailable. Baseline organisations have no invented addition
+        event. Daily CSV and RSS files describe observed changes, not
+        immigration decisions. RSS includes the latest 30 snapshot days and up
+        to 50 changes per day.
+      </p>
+    </main>
+    <footer>
+      <p id="fetched">Last fetched: unavailable</p>
+      <p>
+        Unofficial site. Data from the
+        <a
+          href="https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers"
+          >Home Office register of licensed sponsors: workers</a
+        >.
+      </p>
+      <p>
+        Contains public sector information licensed under the
+        <a
+          href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+          >Open Government Licence v3.0.</a
+        >
+      </p>
+      <a href="about.html">Sources &amp; attribution</a>
+    </footer>
+  </body>
+</html>
