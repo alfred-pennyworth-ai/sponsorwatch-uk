@@ -30,7 +30,10 @@
       name="twitter:description"
       content="Search licensed sponsors and follow register changes."
     />
+    <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/ds.css" />
     <link rel="stylesheet" href="assets/style.css" />
+    <script src="assets/ds.js" defer></script>
     <link
       rel="alternate"
       type="application/rss+xml"
@@ -40,18 +43,27 @@
     <script type="module" src="assets/app.js"></script>
   </head>
   <body data-page="about">
-    <header>
-      <p class="eyebrow">SponsorWatch UK</p>
+    <a class="ds-skip" href="#main">Skip to content</a>
+    <div class="ds-topbar">Data fetched <span id="freshness">Unavailable</span> · <a href="about.html">Sources</a></div>
+    <header class="ds-header"><div class="ds-container">
+      <a class="ds-brand" href="index.html">SponsorWatch UK</a>
       <nav aria-label="Main">
         <a href="index.html">Search register</a
         ><a href="changes.html">Daily changes</a
-        ><a href="about.html">Sources &amp; attribution</a
+        ><a href="about.html" aria-current="page">Sources &amp; attribution</a
         ><a href="data/feed.xml">RSS</a>
       </nav>
-    </header>
-    <main>
+    </div></header>
+    <main id="main">
+      <section class="ds-hero">
+      <p class="ds-eyebrow">The UK worker sponsor register</p>
       <h1>Sources & attribution</h1>
-      <p class="notice">
+      <div class="ds-pill-row" aria-label="Register summary">
+        <span class="ds-pill-stat">Organisations <strong id="hero-entities">Unavailable</strong></span>
+        <span class="ds-pill-stat">Route rows <strong id="hero-rows">Unavailable</strong></span>
+      </div>
+      </section><div class="ds-container page-content">
+      <p class="ds-notice">
         This is an unofficial copy for convenience. It is not legal or
         immigration advice. Always check the
         <a
@@ -114,8 +126,9 @@
         immigration decisions. RSS includes the latest 30 snapshot days and up
         to 50 changes per day.
       </p>
+    </div>
     </main>
-    <footer>
+    <footer class="ds-footer"><div class="ds-container">
       <p id="fetched">Last fetched: unavailable</p>
       <p>
         Unofficial site. Data from the
@@ -132,6 +145,6 @@
         >
       </p>
       <a href="about.html">Sources &amp; attribution</a>
-    </footer>
+    </div></footer>
   </body>
 </html>

@@ -30,7 +30,10 @@
       name="twitter:description"
       content="Search licensed sponsors and follow register changes."
     />
+    <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/ds.css" />
     <link rel="stylesheet" href="assets/style.css" />
+    <script src="assets/ds.js" defer></script>
     <link
       rel="alternate"
       type="application/rss+xml"
@@ -40,18 +43,27 @@
     <script type="module" src="assets/app.js"></script>
   </head>
   <body data-page="search">
-    <header>
-      <p class="eyebrow">SponsorWatch UK</p>
+    <a class="ds-skip" href="#main">Skip to content</a>
+    <div class="ds-topbar">Data fetched <span id="freshness">Unavailable</span> · <a href="about.html">Sources</a></div>
+    <header class="ds-header"><div class="ds-container">
+      <a class="ds-brand" href="index.html">SponsorWatch UK</a>
       <nav aria-label="Main">
-        <a href="index.html">Search register</a
+        <a href="index.html" aria-current="page">Search register</a
         ><a href="changes.html">Daily changes</a
         ><a href="about.html">Sources &amp; attribution</a
         ><a href="data/feed.xml">RSS</a>
       </nav>
-    </header>
-    <main>
+    </div></header>
+    <main id="main">
+      <section class="ds-hero">
+      <p class="ds-eyebrow">The UK worker sponsor register</p>
       <h1>Find a licensed sponsor</h1>
-      <p class="notice">
+      <div class="ds-pill-row" aria-label="Register summary">
+        <span class="ds-pill-stat">Organisations <strong id="hero-entities">Unavailable</strong></span>
+        <span class="ds-pill-stat">Route rows <strong id="hero-rows">Unavailable</strong></span>
+      </div>
+      </section><div class="ds-container page-content">
+      <p class="ds-notice">
         This is an unofficial copy for convenience. It is not legal or
         immigration advice. Always check the
         <a
@@ -61,30 +73,30 @@
         before making decisions.
       </p>
       <p id="status" role="status">Loading register status…</p>
-      <p class="intro">
+      <p class="ds-lead">
         Search organisations licensed to sponsor workers in the UK. Explore
         their listed routes, ratings and changes since tracking began.
       </p>
-      <form id="search-form">
+      <form id="search-form" class="ds-card">
         <label
-          >Organisation name (starts with)<input
+          >Organisation name (starts with)<input class="ds-input"
             id="q"
             name="q"
             type="search"
             placeholder="Start of organisation name" /></label
         ><label
-          >Route<select id="route" name="route">
+          >Route<select class="ds-select" id="route" name="route">
             <option value="">All routes</option>
           </select></label
         ><label
-          >Rating<select id="rating" name="rating">
+          >Rating<select class="ds-select" id="rating" name="rating">
             <option value="">All ratings</option>
           </select></label
-        ><button type="submit">Search</button>
+        ><button class="ds-btn" type="submit">Search</button>
       </form>
       <p id="count" role="status"></p>
       <section id="results" aria-label="Search results"></section>
-      <section>
+      <section class="ds-card snapshot">
         <h2>Latest daily snapshot</h2>
         <p id="latest">Daily changes unavailable.</p>
         <a id="latest-csv" hidden>Download latest CSV</a>
@@ -93,8 +105,15 @@
           <a href="data/feed.xml">Subscribe via RSS</a>
         </p>
       </section>
+    </div>
+      <section class="ds-section--dark" aria-label="Current register size">
+        <p class="ds-eyebrow">Current snapshot</p>
+        <span class="ds-mega" id="register-total">Unavailable</span>
+        <p>Organisations in the licensed worker sponsor register.</p>
+        <a href="about.html">How the register is grouped</a>
+      </section>
     </main>
-    <footer>
+    <footer class="ds-footer"><div class="ds-container">
       <p id="fetched">Last fetched: unavailable</p>
       <p>
         Unofficial site. Data from the
@@ -111,6 +130,6 @@
         >
       </p>
       <a href="about.html">Sources &amp; attribution</a>
-    </footer>
+    </div></footer>
   </body>
 </html>

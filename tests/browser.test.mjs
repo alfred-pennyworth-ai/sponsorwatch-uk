@@ -40,6 +40,10 @@ test("search routes requests, limits concurrency, and ranks exact matches before
   data["data/search/a4.json"].push(["exact", "Acme", "London", "", [[0,0]]]);
   const {nodes, requests, peak} = await page("?q=acme&rating=Worker%20(A%20(Premium))", data);
   assert.match(nodes.get("#count").textContent, /301 results/);
+  assert.equal(nodes.get("#hero-entities").textContent, "1,000");
+  assert.equal(nodes.get("#hero-rows").textContent, "1,100");
+  assert.equal(nodes.get("#register-total").textContent, "1,000");
+  assert.equal(nodes.get("#freshness").textContent, "2026-12-08 12:00:00 UTC");
   const cards = nodes.get("#results").children;
   assert.equal(cards.length, 200);
   assert.equal(cards[0].children[0].textContent, "Acme");
@@ -77,3 +81,11 @@ test("company detail loads only its key prefix lookup", async () => {
   assert.equal(nodes.get("#results").children[1].textContent, "Acme");
   assert.deepEqual(requests.filter(path => path.includes("keys")), ["data/keys/a.json"]);
 });
+
+for (const fetched_at of ["2026-12-08T12:34:56Z", "2026-12-08T12:34:56.789Z"]) {
+  test(`freshness formats ISO timestamp ${fetched_at} as UTC`, async () => {
+    const {nodes} = await page("", {...common, "data/state.json": {...state, fetched_at}});
+    assert.equal(nodes.get("#freshness").textContent, "2026-12-08 12:34:56 UTC");
+    assert.match(nodes.get("#fetched").textContent, /Last fetched: 2026-12-08 12:34:56 UTC/);
+  });
+}

@@ -10,6 +10,7 @@ async function json(path) {
 function el(tag, text, parent) {
   const node = document.createElement(tag);
   node.textContent = text;
+  if (tag === "article") node.className = "ds-card ds-card--interactive";
   parent?.append(node);
   return node;
 }
@@ -173,10 +174,19 @@ async function changesPage() {
 }
 try {
   const state = await json("data/state.json");
+  for (const [selector, value] of [
+    ["#freshness", state.fetched_at?.replace("T", " ").replace(/(?:\.\d+)?Z$/, " UTC") || "Unavailable"],
+    ["#hero-entities", Number.isFinite(state.entity_count) ? state.entity_count.toLocaleString() : "Unavailable"],
+    ["#hero-rows", Number.isFinite(state.row_count) ? state.row_count.toLocaleString() : "Unavailable"],
+    ["#register-total", Number.isFinite(state.entity_count) ? state.entity_count.toLocaleString() : "Unavailable"],
+  ]) {
+    const node = $(selector);
+    if (node) node.textContent = value;
+  }
   $("#status").textContent =
     `${state.entity_count.toLocaleString()} organisations · ${state.row_count.toLocaleString()} route rows · Tracking since ${state.baseline_date}`;
   $("#fetched").textContent =
-    `Last fetched: ${state.fetched_at.replace("T", " ").replace(/\.\d+Z/, " UTC")}`;
+    `Last fetched: ${state.fetched_at.replace("T", " ").replace(/(?:\.\d+)?Z$/, " UTC")}`;
   if (document.body.dataset.page === "search") await searchPage(state);
   if (document.body.dataset.page === "changes") await changesPage();
 } catch {
