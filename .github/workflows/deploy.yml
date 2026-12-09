@@ -13,6 +13,7 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
+  SITE_URL: ${{ vars.SITE_URL || 'https://alfred-pennyworth-ai.github.io/sponsorwatch-uk/' }}
   PREVIEW_URL: ${{ vars.SITE_URL || 'https://alfred-pennyworth-ai.github.io/sponsorwatch-uk/' }}
   PROD_URL: ${{ vars.PROD_SITE_URL || 'https://alfred-pennyworth-ai.github.io/sponsorwatch-uk-prod/' }}
 jobs:
