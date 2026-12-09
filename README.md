@@ -37,10 +37,17 @@ All `data/search/`, `data/keys/`, `data/history/`, `data/changes/`, `data/snapsh
 
 Tune shard size in `scripts/lib.mjs`, search render limits and route filters in `assets/app.js`/`index.html`, or schedule in the workflow. The source CSV schema is validated; schema changes require updating the parser rather than silently guessing.
 
-## Site URL and custom domains
+## Deployments
 
-`SITE_URL` is the only absolute site URL setting. Its default is in `scripts/config.mjs` and the workflow; all source HTML uses `%%SITE_URL%%`. Build with `node scripts/build.mjs` (default) or `SITE_URL=https://example.org/ node scripts/build.mjs`. The builder regenerates RSS URLs even without a new source snapshot. RSS item links and GUIDs use this setting; browser assets and navigation remain relative.
+The source repository deploys the [preview](https://alfred-pennyworth-ai.github.io/sponsorwatch-uk/), with a feedback button that opens a prefilled GitHub issue draft. Preview pages are noindex and canonical to [production](https://alfred-pennyworth-ai.github.io/sponsorwatch-uk-prod/). Production has no feedback assets and uses self-canonical URLs; the 404 page is always noindex without a canonical.
 
-To move to a custom domain, set the repository Actions variable `SITE_URL` to the full HTTPS URL (including any base path), configure the Pages custom domain and DNS, and add a `CNAME` file containing the domain. The builder copies it when present. Validation runs before generated data is committed. If refreshed data fails, the workflow restores tracked data and validates it before deploying.
+Every existing daily refresh, main push, or manual workflow run builds both outputs after validation. The preview deploys through Pages; `publish-prod` then synchronizes the production artifact into `site/` in `alfred-pennyworth-ai/sponsorwatch-uk-prod`, preserving its README and installing `deploy/prod-pages.yml` as its Pages workflow. Configure the source repository secret `PROD_DEPLOY_KEY` with a write-enabled deploy key for the production repository. Publishing commits only changed files and never force-pushes.
 
-Build into a custom directory with `node scripts/build.mjs <output-directory>` (default: `_site`). Build tests use temporary directories and leave the local `_site/` output untouched.
+Actions variables `SITE_URL` and `PROD_SITE_URL` configure the preview and production URLs. Local builds accept `DEPLOY_ENV=preview|prod` (default preview), `FEEDBACK=1|0` (default on for preview, off for prod), `SITE_URL`, and `PROD_URL`. URLs must be HTTP(S), without credentials, queries or fragments; trailing slashes are normalized. `GITHUB_SHA`, when set, supplies the first 12 characters of build metadata. Analytics retains the site name and records the deployment environment.
+
+```sh
+DEPLOY_ENV=preview FEEDBACK=1 SITE_URL=https://alfred-pennyworth-ai.github.io/sponsorwatch-uk/ node scripts/build.mjs _site
+DEPLOY_ENV=prod FEEDBACK=0 SITE_URL=https://alfred-pennyworth-ai.github.io/sponsorwatch-uk-prod/ node scripts/build.mjs _prod
+```
+
+Build into any output directory with `node scripts/build.mjs <output-directory>` (default `_site`). RSS URLs are regenerated for that build's `SITE_URL`; browser assets and navigation remain relative. Build tests use temporary directories. For a production custom domain, set `PROD_SITE_URL`, configure production Pages and DNS, and the builder generates CNAME from the hostname. Preview never receives a CNAME, and source CNAME files are not copied.

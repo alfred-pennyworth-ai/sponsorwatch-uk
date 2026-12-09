@@ -208,7 +208,7 @@ test("public output has relative local URLs and configured absolute metadata", a
     await writeFile(join(dir, "data/feed.xml"), "stale feed");
     const output = join(dir, "public");
     const script = fileURLToPath(new URL("../scripts/build.mjs", import.meta.url));
-    const built = spawnSync(process.execPath, [script, output], {cwd:dir, encoding:"utf8", env:{...process.env, SITE_URL:"https://example.org/"}});
+    const built = spawnSync(process.execPath, [script, output], {cwd:dir, encoding:"utf8", env:{...process.env, DEPLOY_ENV:"prod", FEEDBACK:"0", SITE_URL:"https://example.org/"}});
     assert.equal(built.status, 0, built.stderr);
     for (const asset of ["ds.css", "ds.js", "fonts/manrope-latin-wght-normal.woff2", "fonts/OFL-Manrope.txt"])
       assert.ok((await readFile(join(output, "assets", asset))).length > 0, asset);
